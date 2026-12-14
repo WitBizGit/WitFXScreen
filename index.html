@@ -4,11 +4,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WIT FX — Tipos de Cambio</title>
-  <meta name="description" content="WitFx — ">
+  <title>WIT FX · Precio de mercado</title>
+  <meta name="description"
+    content="Precio de mercado de las principales divisas frente al peso mexicano. WIT FX, centro cambiario.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
   <style>
     /* ===== RESET & BASE ===== */
@@ -20,23 +21,25 @@
       box-sizing: border-box;
     }
 
+    /* Sistema de marca WIT FX: negro, blanco cálido, turquesa como acento y Montserrat. */
     :root {
-      --bg-primary: #050505;
-      --bg-secondary: #0C0C0C;
-      --bg-card: rgba(255, 255, 255, 0.035);
-      --bg-card-alt: rgba(255, 255, 255, 0.02);
-      --border-card: rgba(255, 255, 255, 0.07);
-      --border-card-glow: rgba(20, 184, 166, 0.2);
+      --bg-primary: #0A0A0C;
+      --bg-secondary: #0D0D10;
+      --bg-card: rgba(13, 13, 16, 0.9);
+      --bg-card-alt: rgba(13, 13, 16, 0.72);
+      --border-card: rgba(249, 246, 242, 0.12);
+      --border-card-glow: rgba(20, 184, 166, 0.3);
+      --divider: rgba(249, 246, 242, 0.18);
       --turquoise-primary: #14B8A6;
-      --turquoise-light: #5EEAD4;
+      --turquoise-light: #2CC4B3;
       --turquoise-dark: #0F766E;
       --turquoise-glow: rgba(20, 184, 166, 0.3);
-      --red-primary: #EF4444;
-      --red-light: #F87171;
-      --text-primary: #FFFFFF;
-      --text-secondary: rgba(255, 255, 255, 0.65);
-      --text-muted: rgba(255, 255, 255, 0.35);
-      --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --red-primary: #E5484D;
+      --red-light: #E5484D;
+      --text-primary: #F9F6F2;
+      --text-secondary: rgba(249, 246, 242, 0.82);
+      --text-muted: #8A8680;
+      --font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
     }
 
     html {
@@ -127,47 +130,6 @@
       }
     }
 
-    /* ===== FLOATING CURRENCY SYMBOLS ===== */
-    .floating-symbols {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 3840px;
-      height: 2160px;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .float-symbol {
-      position: absolute;
-      font-family: var(--font-family);
-      font-weight: 700;
-      color: rgba(20, 184, 166, 0.07);
-      user-select: none;
-      animation: symbolDrift linear infinite;
-    }
-
-    @keyframes symbolDrift {
-      0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-      }
-
-      8% {
-        opacity: 1;
-      }
-
-      92% {
-        opacity: 1;
-      }
-
-      100% {
-        transform: translateY(-2400px) rotate(25deg);
-        opacity: 0;
-      }
-    }
-
     /* ===== FLOATING PARTICLES ===== */
     .particles {
       position: fixed;
@@ -239,8 +201,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding-bottom: 60px;
-      gap: 16px;
+      padding-bottom: 44px;
+      gap: 22px;
     }
 
     .logo-section {
@@ -276,25 +238,28 @@
     .headline h1 {
       font-size: 88px;
       font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -3px;
+      line-height: 1.06;
+      letter-spacing: -0.028em;
       margin-bottom: 0;
     }
 
     .headline h1 .line1 {
       display: block;
-      background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.75) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      color: var(--text-primary);
     }
 
     .headline h1 .accent {
       display: block;
-      background: linear-gradient(135deg, var(--turquoise-primary) 0%, var(--turquoise-light) 60%, #99F6E4 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      color: var(--turquoise-primary);
+    }
+
+    /* Regla turquesa de la marca bajo el titular */
+    .headline-rule {
+      display: block;
+      width: 192px;
+      height: 12px;
+      margin-top: 30px;
+      background: var(--turquoise-primary);
     }
 
     .headline p {
@@ -329,12 +294,12 @@
     }
 
     .chart-pair-flag {
-      width: 52px;
-      height: 52px;
+      width: 84px;
+      height: 84px;
       border-radius: 50%;
       overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.1);
-      background: rgba(255, 255, 255, 0.05);
+      border: 3px solid rgba(249, 246, 242, 0.18);
+      background: rgba(249, 246, 242, 0.05);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -348,30 +313,56 @@
     }
 
     .chart-pair-name {
-      font-size: 32px;
-      font-weight: 700;
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1.1;
       color: var(--text-primary);
-      letter-spacing: 1px;
+      letter-spacing: 0;
     }
 
     .chart-pair-label {
-      font-size: 22px;
-      font-weight: 400;
+      font-size: 28px;
+      font-weight: 500;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 4px;
     }
 
-    .chart-pair-rate {
-      font-size: 40px;
-      font-weight: 700;
-      color: var(--text-primary);
-      font-variant-numeric: tabular-nums;
+    /* Precio de mercado y variación, a la derecha del encabezado de la gráfica */
+    .chart-pair-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
       transition: opacity 0.4s ease, transform 0.4s ease;
     }
 
-    .chart-pair-rate.fading {
+    .chart-pair-side.fading {
       opacity: 0;
       transform: translateY(-8px);
+    }
+
+    .chart-pair-rate {
+      font-size: 84px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chart-pair-change {
+      font-size: 30px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+    }
+
+    .chart-pair-change.positive {
+      color: var(--turquoise-primary);
+    }
+
+    .chart-pair-change.negative {
+      color: var(--red-primary);
     }
 
     .chart-pair-name {
@@ -382,11 +373,14 @@
       opacity: 0;
     }
 
+    /* Tarjeta de la gráfica: la misma de la pizarra del sitio (borde turquesa al 30 %) */
     .chart-container {
       position: relative;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--border-card);
-      border-radius: 20px;
+      background: var(--bg-card);
+      border: 2px solid rgba(20, 184, 166, 0.3);
+      border-radius: 44px;
+      box-shadow: 0 60px 160px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
       flex: 1 1 auto;
       min-height: 650px;
     }
@@ -406,11 +400,8 @@
       width: max-content;
       max-width: 90%;
       padding: 52px 60px 52px 52px;
-      border-radius: 24px;
-      background: linear-gradient(120deg, rgba(5, 5, 5, 0.40) 0%, rgba(5, 5, 5, 0.08) 100%);
-      backdrop-filter: blur(3px);
-      -webkit-backdrop-filter: blur(3px);
-      border-left: 3px solid rgba(255, 255, 255, 0.12);
+      border-radius: 32px;
+      background: linear-gradient(120deg, rgba(10, 10, 12, 0.5) 0%, rgba(10, 10, 12, 0.1) 100%);
       transition: opacity 0.5s ease, transform 0.5s ease;
     }
 
@@ -422,61 +413,44 @@
     .dynamic-chart-text .line1 {
       display: block;
       font-size: 68px;
-      font-weight: 900;
+      font-weight: 800;
       line-height: 1.08;
-      letter-spacing: -2px;
-      background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.82) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
       filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.7));
-      max-width: 820px;
+      text-wrap: balance;
+      max-width: 900px;
     }
 
+    /* Botón de marca: turquesa con texto negro y el brillo del botón */
     .dynamic-chart-text .accent {
       display: inline-flex;
       align-items: center;
       gap: 16px;
-      font-size: 36px;
+      font-size: 34px;
       font-weight: 700;
-      padding: 18px 40px;
-      border-radius: 50px;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
+      padding: 22px 44px;
+      border-radius: 32px;
+      letter-spacing: 0;
       white-space: normal;
     }
 
     .dynamic-chart-text .accent-icon {
-      font-size: 34px;
-      flex-shrink: 0;
-      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.4));
+      display: none;
     }
 
-    .dynamic-chart-text.positive .accent {
-      background: linear-gradient(135deg, var(--turquoise-dark) 0%, var(--turquoise-primary) 100%);
-      color: #fff;
-      box-shadow:
-        0 0 0 1px rgba(94, 234, 212, 0.35),
-        0 8px 32px rgba(20, 184, 166, 0.55),
-        0 2px 8px rgba(0, 0, 0, 0.4);
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
-    }
-
+    .dynamic-chart-text.positive .accent,
     .dynamic-chart-text.negative .accent {
-      background: linear-gradient(135deg, var(--turquoise-dark) 0%, var(--turquoise-primary) 100%);
-      color: #fff;
-      box-shadow:
-        0 0 0 1px rgba(20, 184, 166, 0.35),
-        0 8px 32px rgba(20, 184, 166, 0.55),
-        0 2px 8px rgba(0, 0, 0, 0.4);
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+      background: var(--turquoise-primary);
+      color: #0A0A0C;
+      box-shadow: 0 8px 32px rgba(20, 184, 166, 0.35);
     }
 
     .dynamic-chart-text.neutral .accent {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.10) 100%);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      /* fondo oscuro para que la línea de la gráfica no se vea a través del botón */
+      background: rgba(10, 10, 12, 0.72);
+      color: var(--text-primary);
+      border: 3px solid rgba(249, 246, 242, 0.42);
     }
 
     #historyChart {
@@ -492,16 +466,14 @@
 
     .chart-period-indicator {
       position: absolute;
-      top: 20px;
-      left: 20px;
-      font-size: 18px;
-      font-weight: 500;
-      color: var(--text-muted);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      background: rgba(0, 0, 0, 0.5);
-      padding: 6px 14px;
-      border-radius: 8px;
+      top: 28px;
+      left: 32px;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: rgba(10, 10, 12, 0.6);
+      padding: 8px 20px;
+      border-radius: 14px;
     }
 
     /* Chart cycling dots */
@@ -537,9 +509,9 @@
 
     .clock {
       font-size: 84px;
-      font-weight: 200;
+      font-weight: 500;
       font-variant-numeric: tabular-nums;
-      letter-spacing: -2px;
+      letter-spacing: -0.01em;
       color: var(--text-primary);
     }
 
@@ -562,19 +534,25 @@
 
     .date-display {
       font-size: 28px;
-      font-weight: 400;
+      font-weight: 500;
       color: var(--text-secondary);
-      line-height: 1.6;
-      border-left: 2px solid rgba(255, 255, 255, 0.1);
+      line-height: 1.45;
+      border-left: 2px solid var(--divider);
       padding-left: 40px;
     }
 
     .date-display .day-name {
-      font-weight: 600;
+      font-weight: 700;
       color: var(--turquoise-primary);
+      font-size: 30px;
+    }
+
+    /* Línea legal: siempre al pie, completa */
+    .legal-line {
       font-size: 24px;
-      text-transform: uppercase;
-      letter-spacing: 6px;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
     }
 
     /* ===== RIGHT PANEL — RATES ===== */
@@ -590,45 +568,57 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      margin-bottom: 36px;
+      margin-bottom: 28px;
       padding-bottom: 24px;
-      border-bottom: 2px solid var(--border-card);
+      border-bottom: 2px solid var(--divider);
     }
 
+    /* Título normal, sin mayúsculas espaciadas */
     .rates-title {
-      font-size: 44px;
-      font-weight: 700;
-      letter-spacing: 5px;
-      text-transform: uppercase;
-      color: var(--text-secondary);
+      font-size: 60px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
     }
 
     .rates-subtitle {
-      font-size: 24px;
-      font-weight: 400;
+      font-size: 26px;
+      font-weight: 500;
       color: var(--text-muted);
     }
 
-    /* ===== TABLE HEADER ===== */
+    /* ===== TABLE HEADER: encabezado de pizarra, una sola vez y en grande ===== */
     .table-header {
       display: grid;
       grid-template-columns: 1.2fr 1fr 1fr 1fr;
-      padding: 16px 40px;
+      padding: 8px 40px 18px;
       margin-bottom: 10px;
     }
 
     .table-header span {
-      font-size: 24px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 6px;
-      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .table-header span::after {
+      content: '';
+      width: 64px;
+      height: 6px;
+      background: var(--turquoise-primary);
     }
 
     .table-header span:nth-child(2),
     .table-header span:nth-child(3),
     .table-header span:nth-child(4) {
-      text-align: center;
+      align-items: center;
     }
 
     /* ===== CURRENCY CARDS ===== */
@@ -648,8 +638,8 @@
       min-height: 0;
       padding: 34px 40px;
       background: var(--bg-card);
-      border: 1px solid var(--border-card);
-      border-radius: 18px;
+      border: 2px solid var(--border-card);
+      border-radius: 28px;
       position: relative;
       overflow: hidden;
       transition: border-color 0.5s ease, box-shadow 0.5s ease;
@@ -659,7 +649,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      border-radius: 18px;
+      border-radius: 28px;
       opacity: 0;
       transition: opacity 0.4s ease;
     }
@@ -686,12 +676,13 @@
       z-index: 1;
     }
 
+    /* Bandera redonda con anillo, como en la pizarra del sitio */
     .currency-flag {
-      width: 72px;
-      height: 72px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: rgba(249, 246, 242, 0.05);
+      border: 3px solid rgba(249, 246, 242, 0.18);
       flex-shrink: 0;
       overflow: hidden;
       display: flex;
@@ -703,7 +694,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 14px;
+      border-radius: 50%;
     }
 
     .currency-details {
@@ -713,23 +704,22 @@
     }
 
     .currency-code {
-      font-size: 36px;
+      font-size: 40px;
       font-weight: 800;
-      letter-spacing: 3px;
+      line-height: 1.1;
       color: var(--text-primary);
     }
 
     .currency-name {
-      font-size: 22px;
-      font-weight: 400;
+      font-size: 24px;
+      font-weight: 500;
       color: var(--text-secondary);
     }
 
     .currency-pair {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 500;
       color: var(--text-muted);
-      letter-spacing: 1px;
     }
 
     /* Rate Values */
@@ -757,11 +747,23 @@
     }
 
     .rate-percent {
-      font-size: 48px;
-      font-weight: 800;
+      font-size: 44px;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
-      letter-spacing: 0.5px;
       transition: transform 0.3s ease, opacity 0.3s ease, color 0.3s ease;
+    }
+
+    /* Precio de mercado en la tabla */
+    .rate-price {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      font-size: 54px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      transition: opacity 0.3s ease;
     }
 
     .rate-percent.positive {
@@ -792,7 +794,7 @@
     }
 
     .rate-change-label.negative {
-      color: rgba(239, 68, 68, 0.5);
+      color: rgba(229, 72, 77, 0.5);
     }
 
     .rate-change-label.neutral {
@@ -800,7 +802,7 @@
     }
 
     .rate-change-arrow {
-      font-size: 38px;
+      font-size: 30px;
       font-weight: 700;
       line-height: 1;
     }
@@ -827,26 +829,7 @@
     }
 
     /* ===== BIG MOVER INDICATOR ===== */
-    .rate-flair {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .big-mover-badge {
-      font-size: 25px;
-      font-weight: 700;
-      padding: 10px 24px;
-      border-radius: 70px;
-      white-space: nowrap;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      animation: badgeHeartbeat 2s ease-in-out infinite;
-    }
-
+    /* Sin insignias de «Vende» o «Compra»: la pantalla informa, no recomienda. Se conserva el latido de la variación. */
     @keyframes badgeHeartbeat {
       0% {
         transform: scale(1);
@@ -873,28 +856,14 @@
       }
     }
 
-    .big-mover-badge.up {
-      color: var(--red-light);
-      background: rgba(239, 68, 68, 0.15);
-      border: 2px solid rgba(239, 68, 68, 0.4);
-      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.1);
-    }
-
-    .big-mover-badge.down {
-      color: var(--turquoise-light);
-      background: rgba(20, 184, 166, 0.15);
-      border: 2px solid rgba(20, 184, 166, 0.4);
-      box-shadow: 0 4px 12px rgba(20, 184, 166, 0.1);
-    }
-
     .rate-card.big-mover-up {
-      border-color: rgba(20, 184, 166, 0.2);
-      box-shadow: inset 0 0 30px rgba(20, 184, 166, 0.04), 0 0 20px rgba(20, 184, 166, 0.06);
+      border-color: rgba(20, 184, 166, 0.3);
+      box-shadow: inset 0 0 30px rgba(20, 184, 166, 0.05), 0 0 24px rgba(20, 184, 166, 0.08);
     }
 
     .rate-card.big-mover-down {
-      border-color: rgba(239, 68, 68, 0.2);
-      box-shadow: inset 0 0 30px rgba(239, 68, 68, 0.04), 0 0 20px rgba(239, 68, 68, 0.06);
+      border-color: rgba(229, 72, 77, 0.3);
+      box-shadow: inset 0 0 30px rgba(229, 72, 77, 0.05), 0 0 24px rgba(229, 72, 77, 0.08);
     }
 
     .rate-card.big-mover-up .rate-percent,
@@ -929,22 +898,12 @@
 
     /* ===== DISCLAIMER ===== */
     .disclaimer {
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border-card);
-      font-size: 16px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--divider);
+      font-size: 22px;
       color: var(--text-muted);
-      line-height: 1.25;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      white-space: nowrap;
-    }
-
-    .disclaimer-icon {
-      font-size: 16px;
-      flex-shrink: 0;
-      margin-top: 2px;
+      line-height: 1.4;
     }
 
     /* ===== GRID LINE DECORATION ===== */
@@ -1093,11 +1052,26 @@
       transform: translateY(-8px);
     }
 
-    /* ===== UPDATED DISCLAIMER ===== */
-    .disclaimer-legal {
-      margin-top: 6px;
-      font-style: italic;
-      opacity: 0.8;
+    /* ===== TELA DE LÍNEAS (la del sitio witfx.mx) ===== */
+    .tela {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      width: 3840px;
+      height: 1040px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .bg-orb,
+      .particle,
+      .clock-separator,
+      .rate-card.big-mover-up .rate-percent,
+      .rate-card.big-mover-down .rate-percent {
+        animation: none;
+      }
     }
   </style>
 </head>
@@ -1112,11 +1086,11 @@
   <div class="corner-accent top-left"></div>
   <div class="corner-accent bottom-right"></div>
 
-  <!-- Floating Currency Symbols -->
-  <div class="floating-symbols" id="floating-symbols"></div>
-
   <!-- Floating Particles -->
   <div class="particles" id="particles"></div>
+
+  <!-- Tela de líneas de la marca (la misma de witfx.mx), en movimiento lento -->
+  <canvas class="tela" id="tela" aria-hidden="true"></canvas>
 
   <!-- Grid Divider -->
   <div class="grid-divider"></div>
@@ -1140,9 +1114,10 @@
         <!-- Headline -->
         <div class="headline">
           <h1>
-            <span class="line1">El mercado cambia.</span>
-            <span class="accent">Aprovecha el momento.</span>
+            <span class="line1">Así se ha movido el peso</span>
+            <span class="accent">en los últimos 30 días.</span>
           </h1>
+          <span class="headline-rule" aria-hidden="true"></span>
         </div>
       </div>
 
@@ -1153,8 +1128,12 @@
             <div class="chart-pair-flag" id="chart-flag"></div>
             <div>
               <div class="chart-pair-name" id="chart-pair-name">USD/MXN</div>
-              <div class="chart-pair-label" id="chart-pair-label">Dólar</div>
+              <div class="chart-pair-label" id="chart-pair-label">Dólar americano</div>
             </div>
+          </div>
+          <div class="chart-pair-side" id="chart-pair-side">
+            <div class="chart-pair-rate" id="chart-pair-rate"></div>
+            <div class="chart-pair-change" id="chart-pair-change"></div>
           </div>
         </div>
         <div class="chart-container">
@@ -1173,24 +1152,23 @@
     <!-- RIGHT PANEL — Target centered rates list -->
     <div class="right-panel">
       <div class="rates-header">
-        <span class="rates-title">Tendencias del Mercado</span>
+        <span class="rates-title">Tendencias del mercado</span>
+        <span class="rates-subtitle">Pesos mexicanos por unidad</span>
       </div>
 
       <div class="table-header">
         <span>Divisa</span>
-        <span>30 Días</span>
-        <span>Último Mes</span>
-        <span>Sugerencia</span>
+        <span>30 días</span>
+        <span>Variación</span>
+        <span>Precio</span>
       </div>
 
       <div class="rates-list" id="rates-list"></div>
 
       <div class="disclaimer">
-        <span class="disclaimer-icon">ⓘ</span>
-        <span>Los datos de mercado son informativos y reflejan el desempeño de los últimos 30 días. Consulte en
-          sucursal para cotizaciones y operaciones.
-          <span class="disclaimer-legal">Esta información no constituye asesoría financiera.</span>
-        </span>
+        Los datos de mercado son informativos y reflejan el desempeño de los últimos 30 días. No son los tipos de
+        cambio de nuestra sucursal ni constituyen asesoría financiera. Consulta en ventanilla para cotizaciones y
+        operaciones.
       </div>
     </div>
 
@@ -1205,6 +1183,7 @@
           <div id="date-full">—</div>
         </div>
       </div>
+      <div class="legal-line">Grupo Musal Centro Cambiario, S.A. de C.V. · Registrado ante la CNBV · Folio 22502</div>
     </div>
   </div>
 
@@ -1221,14 +1200,19 @@
     const CHART_CYCLE_MS = 15000; // Switch chart currency every 15 seconds
 
     // Country codes for flagcdn.com
+    // `art` es el artículo para las frases de la gráfica («El dólar americano subió…», «La libra esterlina…»)
     const CURRENCIES = [
-      { code: 'USD', country: 'us', name: 'Dólar Americano', pair: 'USD/MXN', symbol: '$' },
-      { code: 'EUR', country: 'eu', name: 'Euro', pair: 'EUR/MXN', symbol: '€' },
-      { code: 'GBP', country: 'gb', name: 'Libra Esterlina', pair: 'GBP/MXN', symbol: '£' },
-      { code: 'JPY', country: 'jp', name: 'Yen Japonés', pair: '100 JPY/MXN', symbol: '¥' },
-      { code: 'CAD', country: 'ca', name: 'Dólar Canadiense', pair: 'CAD/MXN', symbol: 'C$' },
-      { code: 'CHF', country: 'ch', name: 'Franco Suizo', pair: 'CHF/MXN', symbol: 'Fr' },
+      { code: 'USD', country: 'us', name: 'Dólar americano', art: 'El', pair: 'USD/MXN', symbol: '$' },
+      { code: 'EUR', country: 'eu', name: 'Euro', art: 'El', pair: 'EUR/MXN', symbol: '€' },
+      { code: 'GBP', country: 'gb', name: 'Libra esterlina', art: 'La', pair: 'GBP/MXN', symbol: '£' },
+      { code: 'JPY', country: 'jp', name: 'Yen japonés', art: 'El', pair: '100 JPY/MXN', symbol: '¥' },
+      { code: 'CAD', country: 'ca', name: 'Dólar canadiense', art: 'El', pair: 'CAD/MXN', symbol: 'C$' },
+      { code: 'CHF', country: 'ch', name: 'Franco suizo', art: 'El', pair: 'CHF/MXN', symbol: 'Fr' },
     ];
+
+    // Colores de marca para la tendencia: turquesa al alza, rojo de tendencia a la baja
+    const TREND_UP = { line: '#14B8A6', rgb: '20, 184, 166' };
+    const TREND_DOWN = { line: '#E5484D', rgb: '229, 72, 77' };
 
     const FLAG_URL = (country) => `https://flagcdn.com/w160/${country}.png`;
 
@@ -1272,29 +1256,6 @@
     applyScale();
 
     // ============================================================
-    //  FLOATING CURRENCY SYMBOLS
-    // ============================================================
-    function createFloatingSymbols() {
-      const container = document.getElementById('floating-symbols');
-      const symbols = ['$', '€', '£', '¥', '₣', '₱', '₩', '₹'];
-      const count = 10;
-
-      for (let i = 0; i < count; i++) {
-        const el = document.createElement('div');
-        el.className = 'float-symbol';
-        el.textContent = symbols[i % symbols.length];
-        const size = Math.random() * 120 + 120; // 120-240px
-        el.style.fontSize = size + 'px';
-        el.style.left = Math.random() * 3600 + 'px';
-        el.style.top = (2160 + Math.random() * 600) + 'px';
-        el.style.animationDuration = (Math.random() * 50 + 40) + 's';
-        el.style.animationDelay = (Math.random() * 30) + 's';
-        el.style.transform = `rotate(${Math.random() * 20 - 10}deg)`;
-        container.appendChild(el);
-      }
-    }
-
-    // ============================================================
     //  RENDER RATE CARDS (with flag images)
     // ============================================================
     function renderCards() {
@@ -1313,10 +1274,10 @@
         let arrowChar = '→';
 
         if (change !== undefined && change !== null) {
-          const sign = change >= 0 ? '+' : '';
-          percentText = `${sign}${change.toFixed(2)}%`;
-          if (change > 0) { stateClass = 'positive'; arrowChar = '▲'; }
-          else if (change < 0) { stateClass = 'negative'; arrowChar = '▼'; }
+          const dir = trendDirection(change);
+          percentText = percentLabel(change);
+          if (dir > 0) { stateClass = 'positive'; arrowChar = '▲'; }
+          else if (dir < 0) { stateClass = 'negative'; arrowChar = '▼'; }
           else { stateClass = 'neutral'; arrowChar = '→'; }
         }
 
@@ -1344,9 +1305,7 @@
               </div>
             </div>
           </div>
-          <div class="rate-flair" id="flair-${currency.code}">
-            ${Math.abs(change) >= BIG_MOVER_THRESHOLD ? `<span class="big-mover-badge ${change > 0 ? 'up' : 'down'}">${change > 0 ? 'Vende' : 'Compra'}</span>` : ''}
-          </div>
+          <div class="rate-price" id="price-${currency.code}">${priceText(currency.code)}</div>
         `;
 
         // Apply big-mover card glow
@@ -1362,6 +1321,41 @@
     }
 
     // ============================================================
+    //  SENTIDO Y TEXTO DE LA VARIACIÓN
+    // ============================================================
+    // El sentido sale de la cifra que se muestra (dos decimales): 0.00 % cuenta como estable,
+    // para no escribir «subió 0.00 %» ni poner una flecha sobre un cero.
+    function trendDirection(change) {
+      const shown = Number((change || 0).toFixed(2));
+      return shown > 0 ? 1 : shown < 0 ? -1 : 0;
+    }
+
+    // «+6.52 %», «−1.20 %» o «0.00 %», con espacio de no separación antes del signo de porcentaje
+    function percentLabel(change) {
+      const dir = trendDirection(change);
+      const sign = dir > 0 ? '+' : dir < 0 ? '−' : '';
+      return `${sign}${Math.abs(change).toFixed(2)}\u00a0%`;
+    }
+
+    // ============================================================
+    //  PRECIO DE MERCADO
+    // ============================================================
+    // Último cierre de la misma fuente que la gráfica; el yen se muestra por cada 100.
+    function latestPrice(code) {
+      const data = historicalData[code];
+      let value = null;
+      if (data && data.length) value = data[data.length - 1].rate;
+      else if (currentRates[code]) value = currentRates[code];
+      if (value === null || value === undefined) return null;
+      return code === 'JPY' ? value * 100 : value;
+    }
+
+    function priceText(code) {
+      const value = latestPrice(code);
+      return value === null ? '—' : '$' + value.toFixed(2);
+    }
+
+    // ============================================================
     //  SPARKLINE DRAWING
     // ============================================================
     function drawAllSparklines() {
@@ -1369,7 +1363,7 @@
         const data = historicalData[currency.code];
         if (!data || data.length < 2) return;
         const change = weeklyChanges[currency.code] || 0;
-        const isPositive = change >= 0;
+        const isPositive = trendDirection(change) >= 0;
         drawSparkline(`spark-${currency.code}`, data, currency.code, isPositive);
       });
     }
@@ -1396,8 +1390,9 @@
         y: pad + chartH - ((v - minVal) / range) * chartH,
       }));
 
-      const color = isPositive ? '#22C55E' : '#EF4444';
-      const colorAlpha = isPositive ? 'rgba(34, 197, 94,' : 'rgba(239, 68, 68,';
+      const trend = isPositive ? TREND_UP : TREND_DOWN;
+      const color = trend.line;
+      const colorAlpha = `rgba(${trend.rgb},`;
 
       // Gradient fill
       const gradient = ctx.createLinearGradient(0, pad, 0, h - pad);
@@ -1558,6 +1553,9 @@
       const nameEl = document.getElementById('chart-pair-name');
       const labelEl = document.getElementById('chart-pair-label');
       const flagEl = document.getElementById('chart-flag');
+      const sideEl = document.getElementById('chart-pair-side');
+      const rateEl = document.getElementById('chart-pair-rate');
+      const changeEl = document.getElementById('chart-pair-change');
 
       const dynTextEl = document.getElementById('dynamic-chart-text');
       const dynLine1 = document.getElementById('dyn-line1');
@@ -1581,34 +1579,28 @@
           if (dot) dot.className = 'chart-dot' + (i === index ? ' active' : '');
         });
 
-        // Set dynamic text
+        // Precio de mercado (último cierre) y variación a 30 días, junto al nombre del par
         const change = weeklyChanges[currency.code] || 0;
-        let msgs = [];
-        dynTextEl.classList.remove('positive', 'negative', 'neutral');
+        const dir = trendDirection(change);
+        const pctText = `${Math.abs(change).toFixed(2)}\u00a0%`;
+        rateEl.textContent = priceText(currency.code);
+        changeEl.className = 'chart-pair-change ' + (dir > 0 ? 'positive' : dir < 0 ? 'negative' : '');
+        changeEl.textContent = `${dir > 0 ? '▲' : dir < 0 ? '▼' : '→'} ${pctText} en 30 días`;
 
-        if (change > 0) {
+        // Texto sobre la gráfica: describe lo que pasó, sin recomendar cuándo comprar o vender
+        const subject = `${currency.art} ${currency.name.toLowerCase()}`;
+        dynTextEl.classList.remove('positive', 'negative', 'neutral');
+        if (dir > 0) {
           dynTextEl.classList.add('positive');
-          msgs = [
-            { l1: `${currency.name} al alza.`, ac: `Oportunidad para vender` },
-            { l1: `El valor de ${currency.name} ha subido.`, ac: `Consulta tu cotización en ventanilla.` },
-            { l1: `${currency.name} con tendencia positiva.`, ac: `Momento interesante para vender.` }
-          ];
-        } else if (change < 0) {
+          dynLine1.textContent = `${subject} subió ${pctText} en 30 días.`;
+        } else if (dir < 0) {
           dynTextEl.classList.add('negative');
-          msgs = [
-            { l1: `${currency.name} a la baja.`, ac: `Oportunidad para comprar` },
-            { l1: `${currency.name} muestra una bajada.`, ac: `Consulta tu cotización en ventanilla.` },
-            { l1: `El precio de ${currency.name} ha bajado.`, ac: `Momento interesante para adquirir.` }
-          ];
+          dynLine1.textContent = `${subject} bajó ${pctText} en 30 días.`;
         } else {
           dynTextEl.classList.add('neutral');
-          msgs = [
-            { l1: `${currency.name} se mantiene estable.`, ac: `Cotiza tus divisas sin compromiso.` }
-          ];
+          dynLine1.textContent = `${subject} se mantuvo estable en 30 días.`;
         }
-        const selectedMsg = msgs[Math.floor(Math.random() * msgs.length)];
-        dynLine1.textContent = selectedMsg.l1;
-        if (dynAccentText) dynAccentText.textContent = selectedMsg.ac;
+        if (dynAccentText) dynAccentText.textContent = 'Consulta tu cotización en ventanilla';
 
         // Redraw canvas
         drawChart(data, currency.code);
@@ -1622,6 +1614,7 @@
       // Phase 1: fade out
       canvas.classList.add('fading');
       nameEl.classList.add('fading');
+      sideEl.classList.add('fading');
       dynTextEl.classList.add('fading');
 
       setTimeout(() => {
@@ -1632,6 +1625,7 @@
           requestAnimationFrame(() => {
             canvas.classList.remove('fading');
             nameEl.classList.remove('fading');
+            sideEl.classList.remove('fading');
             dynTextEl.classList.remove('fading');
           });
         });
@@ -1662,7 +1656,7 @@
       const padTop = 60;
       const padBottom = 80;
       const padLeft = 40;
-      const padRight = 40;
+      const padRight = 190; // deja un margen a la derecha para el eje de precios
       const chartW = w - padLeft - padRight;
       const chartH = h - padTop - padBottom;
 
@@ -1672,31 +1666,28 @@
         y: padTop + chartH - ((v - minVal) / range) * chartH,
       }));
 
-      // Determine trend direction for coloring
-      const trendUp = values[values.length - 1] >= values[0];
-      const lineColor = trendUp ? '#22C55E' : '#EF4444';
-      const glowColor = trendUp ? 'rgba(34, 197, 94, 0.3)' : 'rgba(239, 68, 68, 0.3)';
-      const dotRingColor = trendUp ? 'rgba(34, 197, 94, 0.4)' : 'rgba(239, 68, 68, 0.4)';
+      // Determine trend direction for coloring (rojo solo cuando la variación que se muestra es negativa)
+      const firstVal = values[0];
+      const lastVal = values[values.length - 1];
+      const trendUp = trendDirection(((lastVal - firstVal) / firstVal) * 100) >= 0;
+      const trend = trendUp ? TREND_UP : TREND_DOWN;
+      const lineColor = trend.line;
+      const glowColor = `rgba(${trend.rgb}, 0.45)`;
+      const dotRingColor = `rgba(${trend.rgb}, 0.45)`;
 
       // Draw left-side scrim for text legibility
       const scrim = ctx.createLinearGradient(0, 0, w * 0.65, 0);
-      scrim.addColorStop(0, 'rgba(5, 5, 5, 0.72)');
-      scrim.addColorStop(0.5, 'rgba(5, 5, 5, 0.38)');
-      scrim.addColorStop(1, 'rgba(5, 5, 5, 0)');
+      scrim.addColorStop(0, 'rgba(10, 10, 12, 0.72)');
+      scrim.addColorStop(0.5, 'rgba(10, 10, 12, 0.38)');
+      scrim.addColorStop(1, 'rgba(10, 10, 12, 0)');
       ctx.fillStyle = scrim;
       ctx.fillRect(0, 0, w, h);
 
       // Draw gradient fill
       const gradient = ctx.createLinearGradient(0, padTop, 0, h - padBottom);
-      if (trendUp) {
-        gradient.addColorStop(0, 'rgba(34, 197, 94, 0.15)');
-        gradient.addColorStop(0.6, 'rgba(34, 197, 94, 0.03)');
-        gradient.addColorStop(1, 'rgba(34, 197, 94, 0)');
-      } else {
-        gradient.addColorStop(0, 'rgba(239, 68, 68, 0.15)');
-        gradient.addColorStop(0.6, 'rgba(239, 68, 68, 0.03)');
-        gradient.addColorStop(1, 'rgba(239, 68, 68, 0)');
-      }
+      gradient.addColorStop(0, `rgba(${trend.rgb}, 0.18)`);
+      gradient.addColorStop(0.6, `rgba(${trend.rgb}, 0.04)`);
+      gradient.addColorStop(1, `rgba(${trend.rgb}, 0)`);
 
       ctx.beginPath();
       ctx.moveTo(points[0].x, points[0].y);
@@ -1716,19 +1707,19 @@
         ctx.lineTo(points[i].x, points[i].y);
       }
       ctx.strokeStyle = lineColor;
-      ctx.lineWidth = 3;
+      ctx.lineWidth = 4;
       ctx.lineJoin = 'round';
       ctx.stroke();
 
-      // Glow effect
+      // Glow effect: el neón de la línea, en el color de la tendencia
       ctx.beginPath();
       ctx.moveTo(points[0].x, points[0].y);
       for (let i = 1; i < points.length; i++) {
         ctx.lineTo(points[i].x, points[i].y);
       }
       ctx.strokeStyle = glowColor;
-      ctx.lineWidth = 8;
-      ctx.filter = 'blur(6px)';
+      ctx.lineWidth = 12;
+      ctx.filter = 'blur(10px)';
       ctx.stroke();
       ctx.filter = 'none';
 
@@ -1745,11 +1736,11 @@
       ctx.stroke();
 
       // Draw week labels on x-axis
-      ctx.font = '22px Inter, sans-serif';
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+      ctx.font = '500 26px Montserrat, sans-serif';
+      ctx.fillStyle = 'rgba(249, 246, 242, 0.55)';
       ctx.textAlign = 'center';
 
-      const monthNames = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+      const monthNames = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
       data.forEach((d, i) => {
         const date = new Date(d.date);
@@ -1771,13 +1762,13 @@
 
       // Draw y-axis price labels
       ctx.textAlign = 'right';
-      ctx.font = '20px Inter, sans-serif';
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+      ctx.font = '500 26px Montserrat, sans-serif';
+      ctx.fillStyle = 'rgba(249, 246, 242, 0.55)';
       const numLabels = 4;
       for (let i = 0; i <= numLabels; i++) {
         const val = minVal + (range * i / numLabels);
         const y = padTop + chartH - (i / numLabels) * chartH;
-        ctx.fillText('$' + val.toFixed(2), w - padRight - 10, y + 6);
+        ctx.fillText('$' + val.toFixed(2), w - 44, y + 9);
 
         // Horizontal grid line
         ctx.beginPath();
@@ -1810,13 +1801,13 @@
 
         card.classList.remove('loading-skeleton');
 
-        const sign = change >= 0 ? '+' : '';
-        const percentText = `${sign}${change.toFixed(2)}%`;
+        const dir = trendDirection(change);
+        const percentText = percentLabel(change);
         let stateClass = 'neutral';
         let arrowChar = '→';
 
-        if (change > 0) { stateClass = 'positive'; arrowChar = '▲'; }
-        else if (change < 0) { stateClass = 'negative'; arrowChar = '▼'; }
+        if (dir > 0) { stateClass = 'positive'; arrowChar = '▲'; }
+        else if (dir < 0) { stateClass = 'negative'; arrowChar = '▼'; }
 
         // Update percentage text
         const prevChange = pctEl.textContent;
@@ -1843,20 +1834,14 @@
           if (arrow) { arrow.className = `rate-change-arrow ${stateClass}`; arrow.textContent = arrowChar; }
         }
 
-        // Big mover indicator
-        card.classList.remove('big-mover-up', 'big-mover-down');
-        const flairContainer = card.querySelector('.rate-flair');
-        if (flairContainer) flairContainer.innerHTML = '';
+        // Precio de mercado
+        const priceEl = document.getElementById(`price-${currency.code}`);
+        if (priceEl) priceEl.textContent = priceText(currency.code);
 
+        // Big mover: se conserva el resplandor de la tarjeta y el latido de la variación, sin sugerencias
+        card.classList.remove('big-mover-up', 'big-mover-down');
         if (Math.abs(change) >= BIG_MOVER_THRESHOLD) {
-          const isUp = change > 0;
-          card.classList.add(isUp ? 'big-mover-up' : 'big-mover-down');
-          const badge = document.createElement('span');
-          badge.className = `big-mover-badge ${isUp ? 'up' : 'down'}`;
-          badge.textContent = isUp ? 'Vende' : 'Compra';
-          if (flairContainer) {
-            flairContainer.appendChild(badge);
-          }
+          card.classList.add(change > 0 ? 'big-mover-up' : 'big-mover-down');
         }
       });
 
@@ -1899,14 +1884,92 @@
     }
 
     // ============================================================
+    //  TELA DE LÍNEAS (misma fórmula que la tela de witfx.mx)
+    // ============================================================
+    // 26 líneas con opacidad que crece con la profundidad y movimiento lento. El lienzo mide
+    // 3840 × 1040 y se dibuja a escala 2 para que el trazo y las ondas tengan la proporción del sitio.
+    function startTela() {
+      const canvas = document.getElementById('tela');
+      const ctx = canvas && canvas.getContext('2d');
+      if (!ctx) return;
+
+      const SCALE = 2;
+      const width = 3840 / SCALE;
+      const height = 1040 / SCALE;
+      canvas.width = 3840;
+      canvas.height = 1040;
+
+      const TAU = Math.PI * 2;
+      const hills = [
+        { a: 70, l: 1500, c: 0.9, f: -1 / 24, p: 0.8 },
+        { a: 34, l: 760, c: -1.4, f: 1 / 31, p: 2.3 },
+        { a: 13, l: 410, c: 2.2, f: -1 / 19, p: 4 },
+      ];
+      const kx = -420;
+      const slope = -0.04;
+      const base = 0.42;
+      const LINES = 26;
+      const ALPHA = 0.13;
+      const FRAME_MS = 1000 / 24;
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const draw = (t) => {
+        ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+        ctx.clearRect(0, 0, width, height);
+        const kz = 230;
+        const y0 = height * base;
+        const margin = 40 + Math.abs(kx);
+        ctx.lineWidth = 1.6;
+        ctx.lineJoin = 'round';
+        for (let i = 0; i < LINES; i++) {
+          const z = i / (LINES - 1);
+          ctx.strokeStyle = `rgba(249, 246, 242, ${ALPHA * (0.35 + z * 0.65)})`;
+          ctx.beginPath();
+          for (let x = -margin; x <= width + margin; x += 8) {
+            let hh = 0;
+            for (const q of hills) hh += q.a * Math.sin((TAU * x) / q.l + q.c * z + TAU * q.f * (t / 1000) + q.p);
+            const px = x + z * kx;
+            const py = y0 + slope * (px - width / 2) + z * kz - (1 + 0.5 * z) * hh;
+            if (x === -margin) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        }
+        // Las líneas nacen del fondo: se desvanecen en la mitad superior
+        const fade = ctx.createLinearGradient(0, 0, 0, height * 0.5);
+        fade.addColorStop(0, 'rgba(10, 10, 12, 1)');
+        fade.addColorStop(1, 'rgba(10, 10, 12, 0)');
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = fade;
+        ctx.fillRect(0, 0, width, height * 0.5);
+        ctx.globalCompositeOperation = 'source-over';
+      };
+
+      draw(0);
+      if (still) return;
+
+      let last = 0;
+      const frame = (t) => {
+        requestAnimationFrame(frame);
+        if (document.hidden || t - last < FRAME_MS) return;
+        last = t;
+        draw(t);
+      };
+      requestAnimationFrame(frame);
+    }
+
+    // ============================================================
     //  INIT
     // ============================================================
     async function init() {
       renderCards();
       createParticles();
-      createFloatingSymbols();
+      startTela();
       updateClock();
       setInterval(updateClock, 1000);
+
+      // La gráfica escribe sus etiquetas en un canvas: espera a Montserrat para no dibujarlas con otra letra
+      try { await document.fonts.ready; } catch (e) { /* sin fuentes web se usa la del sistema */ }
 
       await fetchRates();
       setInterval(fetchRates, REFRESH_INTERVAL_MS);
