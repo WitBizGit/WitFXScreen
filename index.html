@@ -34,8 +34,7 @@
       --turquoise-light: #2CC4B3;
       --turquoise-dark: #0F766E;
       --turquoise-glow: rgba(20, 184, 166, 0.3);
-      --red-primary: #E5484D;
-      --red-light: #E5484D;
+      --trend-down: #F9F6F2;
       --text-primary: #F9F6F2;
       --text-secondary: rgba(249, 246, 242, 0.82);
       --text-muted: #8A8680;
@@ -362,7 +361,7 @@
     }
 
     .chart-pair-change.negative {
-      color: var(--red-primary);
+      color: var(--trend-down);
     }
 
     .chart-pair-name {
@@ -771,7 +770,7 @@
     }
 
     .rate-percent.negative {
-      color: var(--red-primary);
+      color: var(--trend-down);
     }
 
     .rate-percent.neutral {
@@ -794,7 +793,7 @@
     }
 
     .rate-change-label.negative {
-      color: rgba(229, 72, 77, 0.5);
+      color: rgba(249, 246, 242, 0.5);
     }
 
     .rate-change-label.neutral {
@@ -812,7 +811,7 @@
     }
 
     .rate-change-arrow.negative {
-      color: var(--red-primary);
+      color: var(--trend-down);
     }
 
     /* ===== SPARKLINE ===== */
@@ -862,8 +861,8 @@
     }
 
     .rate-card.big-mover-down {
-      border-color: rgba(229, 72, 77, 0.3);
-      box-shadow: inset 0 0 30px rgba(229, 72, 77, 0.05), 0 0 24px rgba(229, 72, 77, 0.08);
+      border-color: rgba(249, 246, 242, 0.3);
+      box-shadow: inset 0 0 30px rgba(249, 246, 242, 0.05), 0 0 24px rgba(249, 246, 242, 0.08);
     }
 
     .rate-card.big-mover-up .rate-percent,
@@ -1210,9 +1209,9 @@
       { code: 'CHF', country: 'ch', name: 'Franco suizo', art: 'El', pair: 'CHF/MXN', symbol: 'Fr' },
     ];
 
-    // Colores de marca para la tendencia: turquesa al alza, rojo de tendencia a la baja
+    // Colores de marca para la tendencia: turquesa al alza, blanco cálido a la baja
     const TREND_UP = { line: '#14B8A6', rgb: '20, 184, 166' };
-    const TREND_DOWN = { line: '#E5484D', rgb: '229, 72, 77' };
+    const TREND_DOWN = { line: '#F9F6F2', rgb: '249, 246, 242' };
 
     const FLAG_URL = (country) => `https://flagcdn.com/w160/${country}.png`;
 
