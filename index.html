@@ -554,6 +554,15 @@
       white-space: nowrap;
     }
 
+    /* Pie: aviso de mercado arriba y línea legal abajo, centrados */
+    .legal-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+
     /* ===== RIGHT PANEL — RATES ===== */
     .right-panel {
       display: flex;
@@ -897,12 +906,10 @@
 
     /* ===== DISCLAIMER ===== */
     .disclaimer {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--divider);
       font-size: 22px;
       color: var(--text-muted);
       line-height: 1.4;
+      white-space: nowrap;
     }
 
     /* ===== GRID LINE DECORATION ===== */
@@ -1163,12 +1170,6 @@
       </div>
 
       <div class="rates-list" id="rates-list"></div>
-
-      <div class="disclaimer">
-        Los datos de mercado son informativos y reflejan el desempeño de los últimos 30 días. No son los tipos de
-        cambio de nuestra sucursal ni constituyen asesoría financiera. Consulta en ventanilla para cotizaciones y
-        operaciones.
-      </div>
     </div>
 
     <!-- PAGE FOOTER: Clock & Date -->
@@ -1182,7 +1183,10 @@
           <div id="date-full">—</div>
         </div>
       </div>
-      <div class="legal-line">Grupo Musal Centro Cambiario, S.A. de C.V. · Regulado por la CNBV · Folio 22502</div>
+      <div class="legal-block">
+        <div class="disclaimer">Los datos de mercado son informativos y reflejan el desempeño de los últimos 30 días. No son los tipos de cambio de nuestra sucursal ni constituyen asesoría financiera. Consulta en ventanilla para cotizaciones y operaciones.</div>
+        <div class="legal-line">Grupo Musal Centro Cambiario, S.A. de C.V. · Regulado por la CNBV · Folio 22502</div>
+      </div>
     </div>
   </div>
 
